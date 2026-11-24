@@ -471,18 +471,24 @@ function resumeBanner(subj){
 function bindResume(){ if($("#resume"))$("#resume").onclick=resumeActive; if($("#endact"))$("#endact").onclick=endActive; }
 function setIds(k){return BANK.questions.filter(q=>q.set===k).sort((a,b)=>a.id<b.id?-1:1).map(q=>q.id)}
 function startTryout(k){const S=BANK.sets[k];startPlay(S.subj,setIds(k),S.short,k)}
+const GROUPS={tryout:{title:"Try Out",desc:"Satu paket utuh, urutan soal seperti lembar aslinya.",color:"var(--orange)",bg:"#FFF6EC",
+    icon:'<path d="M9 5h16v24H9zM13 11h8M13 16h8M13 21h5" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'},
+  sim:{title:"Simulasi Pusmendik",desc:"30 soal seperti TKA asli. Pembahasan muncul setiap selesai menjawab satu soal.",color:"var(--purple)",bg:"#F6EEFC",
+    icon:'<path d="M17 4l3.5 7 7.5 1-5.5 5.3 1.3 7.7L17 21.4 10.2 25l1.3-7.7L6 12l7.5-1z" fill="none" stroke="#2C2A35" stroke-width="2.3" stroke-linejoin="round"/>'}};
 function tryoutCards(){
-  const sets=BANK.sets||{}; if(!Object.keys(sets).length) return "";
-  return `<section class="card solid tocard"><div class="row" style="align-items:flex-start;gap:12px">
-    <span class="ic" style="width:52px;height:52px;border-radius:14px;border:2.5px solid var(--line);display:grid;place-items:center;background:var(--orange);flex:0 0 auto">
-      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 5h16v24H9zM13 11h8M13 16h8M13 21h5" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <div style="flex:1;min-width:0"><h2 style="margin:0">Try Out</h2><div class="small muted">Satu paket utuh, urutan soal seperti lembar aslinya.</div></div></div>
-    <div class="tolist">${Object.entries(sets).map(([k,S])=>{
+  const sets=BANK.sets||{};
+  return Object.entries(GROUPS).map(([g,G])=>{
+    const list=Object.entries(sets).filter(([k,S])=>(S.group||"tryout")===g); if(!list.length) return "";
+    return `<section class="card solid tocard"><div class="row" style="align-items:flex-start;gap:12px">
+    <span class="ic" style="width:52px;height:52px;border-radius:14px;border:2.5px solid var(--line);display:grid;place-items:center;background:${G.color};flex:0 0 auto">
+      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">${G.icon}</svg></span>
+    <div style="flex:1;min-width:0"><h2 style="margin:0">${G.title}</h2><div class="small muted">${G.desc}</div></div></div>
+    <div class="tolist">${list.map(([k,S])=>{
       const runs=sessions.filter(x=>x.set===k), best=runs.reduce((m,x)=>Math.max(m,x.ok),0), last=runs[runs.length-1], n=setIds(k).length;
-      return `<div class="toitem"><div style="flex:1;min-width:0"><b style="font-family:var(--display)">${S.name}</b>
+      return `<div class="toitem" style="background:${G.bg}"><div style="flex:1;min-width:0"><b style="font-family:var(--display)">${S.name}</b>
         <div class="small muted">${n} soal · ${S.src}</div>
         <div class="small" style="margin-top:2px">${runs.length?`Dikerjakan ${runs.length}× · terakhir <span class="score">${last.ok}/${last.n}</span> · terbaik <span class="score">${best}/${n}</span>`:`<span class="muted">Belum pernah dikerjakan</span>`}</div></div>
-        <button class="btn g tostart" data-set="${k}">${runs.length?"Kerjakan lagi":"Mulai"}</button></div>`}).join("")}</div></section>`;
+        <button class="btn g tostart" data-set="${k}">${runs.length?"Kerjakan lagi":"Mulai"}</button></div>`}).join("")}</div></section>`}).join("");
 }
 function qMedia(q){
   let h="";
@@ -737,7 +743,7 @@ function renderRapor(){
         ${days.map(x=>`<tr><td>${HARI[x.d.getDay()]} ${x.d.getDate()}/${x.d.getMonth()+1}<br><small class="muted">${x.subs}</small></td><td>${x.n}</td><td>${pct(x.ok,x.n)}</td><td>${x.min}</td></tr>`).join("")}</tbody></table></div>`
         :`<div class="small muted">Belum ada latihan dalam 14 hari terakhir.</div>`}
     </section>
-    <section class="card"><h2>Try Out</h2>${toHtml||`<div class="small muted">Belum ada paket Try Out.</div>`}</section>
+    <section class="card"><h2>Try Out & Simulasi</h2>${toHtml||`<div class="small muted">Belum ada paket Try Out.</div>`}</section>
     <section class="card"><h2>Riwayat paket</h2>
       ${recent.length?`<ul class="log">${recent.map(x=>`<li><span class="dot" style="background:${SUBJ[x.subj]?.color||"var(--todo)"}"></span><span>${SUBJ[x.subj]?.name||""} · ${x.label}<br><small class="muted">${fmtTime(x.ts)} · ${Math.max(1,Math.round((x.dur||0)/60000))} menit</small></span><span class="score">${x.ok}/${x.n}${x.done&&x.done<x.n?`<br><small class="muted" style="font-weight:400">dijawab ${x.done}</small>`:""}</span></li>`).join("")}</ul>`:`<div class="small muted">Belum ada paket yang selesai.</div>`}
     </section>
