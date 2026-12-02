@@ -1,6 +1,11 @@
-# Latihan TKA SD Kelas 6
+# Malika dan Keandra Pintar
 
-Aplikasi latihan soal TKA untuk Malika: Matematika, Bahasa Indonesia, dan IPAS (426 soal), lengkap dengan kunci dan pembahasan.
+Aplikasi latihan soal untuk dua anak, dipilih di halaman awal:
+
+- **Malika (kelas 6):** TKA Matematika, Bahasa Indonesia, IPAS (426 soal), Try Out, Simulasi Pusmendik, dan Pendidikan Al-Qur'an kelas 6 semester 1 (35 soal sesuai kisi-kisi: pilihan ganda, benar-salah, isian, uraian).
+- **Keandra (kelas 1):** Pendidikan Al-Qur'an (15 pilihan ganda + 10 menjodohkan bergambar).
+
+Semua soal lengkap dengan kunci dan pembahasan. Riwayat dan paket yang belum selesai disimpan terpisah per anak (Firestore: `active/current` untuk Malika, `active/keandra` untuk Keandra). Rapor ortu punya tab Malika | Keandra.
 
 ## Isi folder
 
