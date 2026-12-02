@@ -2,7 +2,7 @@
 
 Aplikasi latihan soal untuk dua anak, dipilih di halaman awal:
 
-- **Malika (kelas 6):** TKA Matematika, Bahasa Indonesia, IPAS (426 soal), Try Out, Simulasi Pusmendik, Pendidikan Al-Qur'an kelas 6 semester 1 (35 soal), dan Bahasa Banjar kelas 6 (32 soal sesuai kisi-kisi Sumatif 1).
+- **Malika (kelas 6):** TKA Matematika, Bahasa Indonesia, IPAS (426 soal), Bahasa Inggris kelas 6 semester 1 (30 soal), Try Out, Simulasi Pusmendik, Pendidikan Al-Qur'an kelas 6 semester 1 (35 soal), dan Bahasa Banjar kelas 6 (32 soal sesuai kisi-kisi Sumatif 1).
 - **Keandra (kelas 1):** Pendidikan Al-Qur'an dan Bahasa Banjar (masing-masing 15 pilihan ganda + 10 menjodohkan bergambar).
 
 Semua soal lengkap dengan kunci dan pembahasan. Riwayat dan paket yang belum selesai disimpan terpisah per anak (Firestore: `active/current` untuk Malika, `active/keandra` untuk Keandra). Rapor ortu punya tab Malika | Keandra.

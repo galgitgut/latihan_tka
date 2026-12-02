@@ -264,6 +264,7 @@ const SUBJ={
   bi:{name:"Bahasa Indonesia",color:"var(--pink)",icon:'<path d="M5 8c4-2 8-2 12 1v19c-4-3-8-3-12-1zM29 8c-4-2-8-2-12 1v19c4-3 8-3 12-1z" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round"/>'},
   ipas:{name:"IPAS",color:"var(--green)",icon:'<path d="M17 29V15M17 15c0-6 4-9 10-9 0 6-4 9-10 9zM17 19c0-5-3-8-9-8 0 5 3 8 9 8z" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'},
   paq6:{name:"Pendidikan Al-Qur'an",color:"var(--teal)",full:true,icon:'<path d="M5 12q6-4 12 0 6-4 12 0v13q-6-4-12 0-6-4-12 0z" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 12v13M9 30l16-5M25 30L9 25" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linecap="round"/>'},
+  eng6:{name:"Bahasa Inggris",color:"var(--purple)",full:true,icon:'<path d="M5 7h24v15H15l-6 6v-6H5z" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 18l3-8 3 8M11 15.5h4M19 10v8h3a2 2 0 000-4h-3 3a2 2 0 000-4h-3" fill="none" stroke="#2C2A35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'},
   bbj6:{name:"Bahasa Banjar",color:"var(--orange)",full:true,icon:'<path d="M3 18L17 3l14 15M7 15v14h20V15M14 29v-7h6v7M12 13h10" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'},
   bbj1:{name:"Bahasa Banjar",color:"var(--orange)",full:true,kid:"keandra",icon:'<path d="M3 18L17 3l14 15M7 15v14h20V15M14 29v-7h6v7M12 13h10" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'},
   paq1:{name:"Pendidikan Al-Qur'an",color:"var(--teal)",full:true,kid:"keandra",icon:'<path d="M5 12q6-4 12 0 6-4 12 0v13q-6-4-12 0-6-4-12 0z" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 12v13M9 30l16-5M25 30L9 25" fill="none" stroke="#2C2A35" stroke-width="2.4" stroke-linecap="round"/>'}
@@ -272,7 +273,7 @@ const SUPPORTED=new Set(["pg","ganda","bs","jodoh","klas","isian","uraian"]);
 const STAR='<path d="M17 4l3.5 7 7.5 1-5.5 5.3 1.3 7.7L17 21.4 10.2 25l1.3-7.7L6 12l7.5-1z" fill="#FFFDF7" stroke="#2C2A35" stroke-width="2.3" stroke-linejoin="round"/>';
 const SUN='<circle cx="17" cy="17" r="6.5" fill="#F7D97E" stroke="#2C2A35" stroke-width="2.3"/><path d="M17 3.5v4M17 26.5v4M3.5 17h4M26.5 17h4M7.5 7.5l2.8 2.8M23.7 23.7l2.8 2.8M26.5 7.5l-2.8 2.8M10.3 23.7l-2.8 2.8" stroke="#2C2A35" stroke-width="2.3" stroke-linecap="round"/>';
 const KIDS={
-  malika:{name:"Malika",tag:"VI SD",kelas:"Kelas 6",color:"var(--yellow)",icon:STAR,subjects:["mtk","bi","ipas","paq6","bbj6"],lsa:"tka-malika-active",adoc:"active/current"},
+  malika:{name:"Malika",tag:"VI SD",kelas:"Kelas 6",color:"var(--yellow)",icon:STAR,subjects:["mtk","bi","ipas","eng6","paq6","bbj6"],lsa:"tka-malika-active",adoc:"active/current"},
   keandra:{name:"Keandra",tag:"I SD",kelas:"Kelas 1",color:"var(--teal)",icon:SUN,subjects:["paq1","bbj1"],compact:true,lsa:"tka-keandra-active",adoc:"active/keandra"}
 };
 let kid=null;
